@@ -115,6 +115,11 @@ nav a:hover{color:var(--ink);text-decoration:underline}
 .lesson p{font-size:16px;color:var(--muted)}
 .lesson .btn{align-self:flex-start;margin-top:auto}
 
+.cover{margin:0 0 14px;aspect-ratio:16/10;position:relative;overflow:hidden;color:#fff;padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-end;
+  background-color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;border-color:var(--ink)}
+.cover.cal{background-color:#16285F}
+.cover .cn{position:absolute;top:10px;right:20px;font:700 clamp(72px,9vw,120px)/1 var(--display);color:rgba(255,255,255,.16)}
+.cover .ct{font:600 clamp(24px,2.6vw,34px)/1.1 var(--display);max-width:12ch;border-left:3px solid var(--red);padding-left:14px}
 details.all{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
 details.all summary{cursor:pointer;padding:16px 4px;font:600 18px/1.3 var(--body);color:var(--ink);list-style:none}
 details.all summary::-webkit-details-marker{display:none}
@@ -307,18 +312,18 @@ footer a{color:var(--muted)}
           <a class="btn" href="https://claude.ai/artifact/EsRRjfutQjbkKuFyW7iARJ" target="_blank" rel="noopener">Открыть урок</a>
         </article>
         <article class="lesson">
-          <figure class="shot" style="margin:0 0 14px"><img src="img/l35_coaster.jpg" width="1100" height="734" alt="Иллюстрация из урока: модель американских горок" loading="lazy"></figure>
-          <div class="tag">Физика, 7 класс, урок 35</div>
-          <h3>Закон сохранения энергии</h3>
-          <p>Фильм урока, около 30 иллюстраций, американские горки и колесо обозрения, учёные, лаборатория и игра на санках, где энергию видно глазами.</p>
-          <a class="btn" href="https://claude.ai/artifact/YSgyYpjjmFqayqVohWdFej" target="_blank" rel="noopener">Открыть урок</a>
+          <div class="shot cover sky" role="img" aria-label="Урок «Наука о небесных телах»"><span class="cn">40</span><span class="ct">Наука о небесных телах</span></div>
+          <div class="tag">Физика, 7 класс, урок 40</div>
+          <h3>Наука о небесных телах</h3>
+          <p>Ночное небо над степью: как найти Полярную звезду, почему Большая Медведица работает как часы, что делают в обсерватории и как человек полетел в космос.</p>
+          <a class="btn" href="https://claude.ai/artifact/JVmiQcyj2VWEumLmixiVhV" target="_blank" rel="noopener">Открыть урок</a>
         </article>
         <article class="lesson">
-          <figure class="shot" style="margin:0 0 14px"><img src="img/l34_hydro.jpg" width="1100" height="734" alt="Иллюстрация из урока: гидроэлектростанция в разрезе" loading="lazy"></figure>
-          <div class="tag">Физика, 7 класс, урок 34</div>
-          <h3>Превращения энергии</h3>
-          <p>Как вода в ГЭС становится светом в доме, а тормоза нагреваются при торможении. Если пройти его вместе с уроком 35, видно, что курс идёт цепочкой.</p>
-          <a class="btn" href="https://claude.ai/artifact/NdYtqyAnr6zHoPjiPEpJdV" target="_blank" rel="noopener">Открыть урок</a>
+          <div class="shot cover cal" role="img" aria-label="Урок «Основы календаря»"><span class="cn">42</span><span class="ct">Сутки, месяц, год</span></div>
+          <div class="tag">Физика, 7 класс, урок 42</div>
+          <h3>Основы календаря</h3>
+          <p>Откуда берутся сутки, месяц и год: модель Солнца, Земли и Луны, тень солнечных часов, фазы Луны и то, как люди сложили из этого календарь.</p>
+          <a class="btn" href="https://claude.ai/artifact/N6SVcGGPirgPcRh3xD1UuP" target="_blank" rel="noopener">Открыть урок</a>
         </article>
       </div>
 
