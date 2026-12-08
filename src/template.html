@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIDE — интерактивные уроки для школ Казахстана</title>
+<meta name="description" content="AIDE делает интерактивные уроки физики и биологии по программе Казахстана. Помогите открыть их бесплатно для сельских школ и выпустить на казахском языке.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIDE — уроки, которые школьник проходит сам">
+<meta property="og:description" content="51 интерактивный урок для 7 класса. Ищем партнёров, чтобы открыть их бесплатно для сельских школ и на казахском языке.">
+<meta property="og:image" content="https://ruslanogay.github.io/aide/img/rb_hero.jpg">
+<meta property="og:url" content="https://ruslanogay.github.io/aide/">
+<meta name="theme-color" content="#FAFBFD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAFBFD;
+  --grid:#DFE7F1;
+  --ink:#1C3A8E;
+  --red:#D42A2A;
+  --text:#1D2330;
+  --muted:#5A6375;
+  --line:#C9D3E1;
+  --margin:clamp(20px,14vw,210px);
+  --display:"Literata",Georgia,serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;color:var(--text);font:400 17px/1.6 var(--body);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
+
+/* the notebook margin: a red rule down the whole page */
+.page{position:relative;max-width:1240px;margin:0 auto;padding:0 20px 0 0}
+.page::before{
+  content:"";position:absolute;top:0;bottom:0;left:var(--margin);
+  width:2px;background:var(--red);opacity:.85;
+  transform-origin:top;animation:rule 1.1s cubic-bezier(.6,0,.2,1) both;
+}
+@keyframes rule{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.page::before{animation:none}}
+
+.row{display:grid;grid-template-columns:var(--margin) 1fr;column-gap:0}
+.note{padding:6px 22px 0 20px;text-align:right;color:var(--red);font:500 15px/1.35 var(--body)}
+.note b{display:block;font:600 clamp(26px,3vw,38px)/1 var(--display);margin-bottom:6px;font-variant-numeric:lining-nums}
+.body{padding-left:clamp(20px,3vw,44px);min-width:0}
+
+section{padding:56px 0 40px}
+h1,h2,h3{font-family:var(--display);color:var(--text);font-weight:700;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(36px,6.2vw,76px);line-height:1.04;max-width:15ch}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;max-width:20ch;margin-bottom:18px}
+h3{font-size:22px;line-height:1.2;margin-bottom:6px}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--text)}
+.muted{color:var(--muted)}
+.kz{font:500 16px/1.4 var(--body);color:var(--ink);margin-bottom:22px}
+
+/* header */
+header .row{align-items:center;padding:18px 0}
+.logo{font:700 26px/1 var(--display);color:var(--ink);text-decoration:none;letter-spacing:.02em}
+nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end;font-size:15px}
+nav a{text-decoration:none;color:var(--text)}
+nav a:hover{color:var(--ink);text-decoration:underline}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;
+  font:600 16px/1.2 var(--body);text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:var(--paper)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.solid:hover{background:#142c6e;border-color:#142c6e}
+.btn[aria-disabled="true"]{border-color:var(--line);color:var(--muted);pointer-events:none;background:var(--paper)}
+
+/* hero */
+.hero{padding-top:28px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.shot{background:#fff;border:1px solid var(--line);padding:8px;box-shadow:0 18px 40px -24px rgba(28,58,142,.35)}
+.shot figcaption{font-size:13px;color:var(--muted);padding:8px 2px 0}
+.hero-media{position:relative}
+.hero-media .phone{position:absolute;width:27%;right:-18px;bottom:-40px;border-radius:18px;padding:6px;border:1px solid var(--line);background:#fff;box-shadow:0 18px 40px -20px rgba(28,58,142,.45)}
+.hero-media .phone img{border-radius:12px}
+
+/* facts list in the body */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px;padding:0;list-style:none}
+.facts li{border-top:2px solid var(--ink);padding-top:12px}
+.facts strong{display:block;font:700 22px/1.2 var(--display);margin-bottom:4px}
+
+/* lesson flow: a real sequence */
+.flow{list-style:none;padding:0;margin:26px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);background:#fff}
+.flow li{counter-increment:s;padding:18px 16px 20px;border-left:1px solid var(--line)}
+.flow li:first-child{border-left:0}
+.flow li::before{content:counter(s);display:block;font:700 30px/1 var(--display);color:var(--red);margin-bottom:10px}
+.flow strong{display:block;font-size:17px;margin-bottom:4px}
+.flow span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 30px;margin-top:30px}
+.lesson{display:flex;flex-direction:column}
+.lesson .shot{margin-bottom:14px}
+.lesson .shot img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.tag{font-size:14px;color:var(--red);font-weight:500;margin-bottom:4px}
+.lesson p{font-size:16px;color:var(--muted)}
+.lesson .btn{align-self:flex-start;margin-top:auto}
+
+details.all{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
+details.all summary{cursor:pointer;padding:16px 4px;font:600 18px/1.3 var(--body);color:var(--ink);list-style:none}
+details.all summary::-webkit-details-marker{display:none}
+details.all summary::after{content:" +";color:var(--red)}
+details[open].all summary::after{content:" −"}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:30px;padding:4px 4px 22px}
+.cols h3{font-size:19px;margin:6px 0 10px}
+.cols ol{margin:0;padding-left:26px;columns:2;column-gap:28px;font-size:15px;line-height:1.5}
+.cols .bio ol{columns:1}
+.cols li{break-inside:avoid;margin-bottom:5px}
+.cols li::marker{color:var(--muted)}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.src{font-size:13px;color:var(--muted)}
+
+/* ways to help */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.way{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);padding:22px 22px 24px;display:flex;flex-direction:column}
+.way.main{border-top-color:var(--red)}
+.way .price{font:700 24px/1.2 var(--display);color:var(--ink);margin:8px 0 14px}
+.way dl{margin:0 0 18px;font-size:15px}
+.way dt{font-weight:600;margin-top:10px}
+.way dd{margin:2px 0 0;color:var(--muted)}
+.way .btn{margin-top:auto;align-self:flex-start}
+
+.gets{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;max-width:880px}
+.gets li{padding-left:22px;position:relative}
+.gets li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--red)}
+
+/* youtube block */
+.yt{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+
+/* plan: a timeline */
+.plan{list-style:none;padding:0;margin:20px 0 0;border-left:2px solid var(--ink);max-width:720px}
+.plan li{position:relative;padding:0 0 22px 24px}
+.plan li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.plan li.now::before{background:var(--red);border-color:var(--red)}
+.plan strong{display:block}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 160px;gap:30px;align-items:start;max-width:980px}
+.person h3{font-size:21px}
+.person p{font-size:16px;color:var(--muted)}
+.mascot{text-align:center;font-size:14px;color:var(--muted)}
+.mascot img{width:150px;margin:0 auto 4px;image-rendering:pixelated}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;margin:30px 0 0;padding:44px 0 50px}
+.contact h2{color:#fff}
+.contact p{color:#DCE4F6}
+.contact .note{color:#fff}
+.contact .btn{border-color:#fff;color:#fff;background:transparent}
+.contact .btn.solid{background:#fff;color:var(--ink)}
+.contact .btn:hover{background:#fff;color:var(--ink)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+
+/* tablets */
+@media (max-width:980px){
+  .hero-grid,.why-grid,.yt{grid-template-columns:1fr}
+  .hero-media{margin-bottom:46px;max-width:640px}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow li{border-left:0;border-top:1px solid var(--line)}
+  .flow li:nth-child(-n+2){border-top:0}
+  .flow li:nth-child(even){border-left:1px solid var(--line)}
+  .ways{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr 1fr}
+}
+/* phones: the margin narrows to a gutter, notes move above the text */
+@media (max-width:700px){
+  :root{--margin:18px}
+  body{font-size:16px;background-size:20px 20px}
+  .page{padding-right:18px}
+  .row{grid-template-columns:var(--margin) 1fr}
+  .note{grid-column:2;grid-row:1;text-align:left;padding:0 0 10px 20px}
+  .row > .body{grid-column:2;padding-left:20px}
+  .row.split .body{grid-row:2}
+  section{padding:40px 0 28px}
+  nav{display:none}
+  .facts,.lessons,.gets,.team{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow li,.flow li:nth-child(even){border-left:0;border-top:1px solid var(--line)}
+  .flow li:first-child{border-top:0}
+  .cols{grid-template-columns:1fr}
+  .cols ol{columns:1}
+  .hero-media .phone{display:none}
+  .hero-media{margin-bottom:10px}
+  .btn{width:100%;justify-content:center}
+  .lesson .btn,.way .btn{width:auto;align-self:stretch}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="row">
+    <div class="note"></div>
+    <div class="body hbar">
+      <a class="logo" href="#top" aria-label="AIDE, в начало">AIDE</a>
+      <nav aria-label="Разделы">
+        <a href="#lessons">Уроки</a>
+        <a href="#why">Зачем</a>
+        <a href="#help">Как помочь</a>
+        <a href="#team">Команда</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="row split">
+    <div class="note"><b>51</b>урок для 7&nbsp;класса уже готов</div>
+    <div class="body hero-grid">
+      <div>
+        <p class="kz" lang="kk">Қазақстан мектептеріне арналған интерактивті сабақтар</p>
+        <h1>Уроки, которые школьник проходит сам, а не зубрит</h1>
+        <p class="lead" style="margin-top:22px">AIDE делает интерактивные уроки физики и биологии по школьной программе Казахстана. В каждом уроке есть фильм, опыты, игра и примеры из нашей страны. Мы хотим открыть их бесплатно для сельских школ и выпустить на казахском языке. Для этого ищем партнёров.</p>
+        <div class="btns">
+          <a class="btn solid" href="#help">Как помочь</a>
+          <a class="btn" href="https://claude.ai/artifact/WiRCfZkmPjiJDkRAPFBBoU" target="_blank" rel="noopener">Открыть пример урока</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <figure class="shot" style="margin:0">
+          <img src="img/rb_hero.jpg" width="800" height="500" alt="Обложка урока «Красная книга Республики Казахстан»: туранский тигр на старой фотографии">
+          <figcaption>Урок «Красная книга Республики Казахстан», биология 7 класс</figcaption>
+        </figure>
+        <div class="phone"><img src="img/dich_phone.jpg" width="390" height="693" alt="Урок «Дихотомический метод» на экране телефона"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="row split">
+    <div class="note">Что такое AIDE</div>
+    <div class="body">
+      <h2>Готовый урок, который открывается по ссылке</h2>
+      <p class="lead">Каждый урок AIDE — это отдельная страница. Она работает на телефоне, планшете и школьном компьютере, без установки и регистрации. Учитель выводит урок на доску в классе, а ученик может пройти его ещё раз дома.</p>
+      <ul class="facts">
+        <li><strong>42 урока физики</strong>7 класс, по порядку тем КТП: от «Физика — наука о природе» до «Основы календаря».</li>
+        <li><strong>9 уроков биологии</strong>7 класс: экосистемы, Красная книга, клетка, дихотомический ключ и другие темы.</li>
+        <li><strong>Примеры из Казахстана</strong>Сайгак и саксаул, Аральское море, Темиртау и смог Алматы, редкие виды из Красной книги РК.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="row split">
+    <div class="note">Как устроен урок</div>
+    <div class="body">
+      <h2>Пять шагов, одна тема, 45 минут</h2>
+      <p>Каждый урок собран по одной формуле. Её основа — модель 5E, по которой строят уроки естественных наук во многих странах.</p>
+      <ol class="flow">
+        <li><strong>Вызов</strong><span>Загадка или кадр, после которого хочется узнать ответ. Например: почему исчезло Аральское море?</span></li>
+        <li><strong>Теория</strong><span>Короткие блоки и фильм с озвучкой. Одна мысль за раз, без лишних терминов.</span></li>
+        <li><strong>Практика</strong><span>Виртуальная лаборатория, игра и тест. Ошибка подсказывает, а не наказывает.</span></li>
+        <li><strong>Рефлексия</strong><span>Ученик сам отмечает, что понял, а что стоит повторить.</span></li>
+        <li><strong>Повторение</strong><span>Домашний опыт «А почему?»: сначала проверь сам, потом узнай ответ.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="row split">
+    <div class="note">Посмотрите сами</div>
+    <div class="body">
+      <h2>Четыре урока, с которых стоит начать</h2>
+      <p>Уроки открываются у любого человека по ссылке, без входа в аккаунт. Лучше всего смотреть на компьютере или планшете, но на телефоне тоже работает.</p>
+      <div class="lessons">
+        <article class="lesson">
+          <figure class="shot" style="margin:0 0 14px"><img src="img/rb_film.jpg" width="1280" height="720" alt="Кадр из фильма урока «Степная кинохроника»" loading="lazy"></figure>
+          <div class="tag">Биология, 7 класс</div>
+          <h3>Красная книга Республики Казахстан</h3>
+          <p>3D-карта Казахстана, фильм в стиле старой кинохроники, 28 редких видов с фотографиями и встроенная игра «Ковчег».</p>
+          <a class="btn" href="https://claude.ai/artifact/WiRCfZkmPjiJDkRAPFBBoU" target="_blank" rel="noopener">Открыть урок</a>
+        </article>
+        <article class="lesson">
+          <figure class="shot" style="margin:0 0 14px"><img src="img/dich_game.jpg" width="1280" height="800" alt="Игра «Кто за ширмой» в уроке о дихотомическом методе" loading="lazy"></figure>
+          <div class="tag">Биология, 7 класс</div>
+          <h3>Дихотомический метод</h3>
+          <p>Ученик сам определяет вид по ключу «да или нет». Игра «Кто за ширмой» на сайгаке, саксауле и тюльпане, фильм урока и щенок Ақтөс, который подсказывает.</p>
+          <a class="btn" href="https://claude.ai/artifact/EsRRjfutQjbkKuFyW7iARJ" target="_blank" rel="noopener">Открыть урок</a>
+        </article>
+        <article class="lesson">
+          <figure class="shot" style="margin:0 0 14px"><img src="img/l35_coaster.jpg" width="1100" height="734" alt="Иллюстрация из урока: модель американских горок" loading="lazy"></figure>
+          <div class="tag">Физика, 7 класс, урок 35</div>
+          <h3>Закон сохранения энергии</h3>
+          <p>Фильм урока, около 30 иллюстраций, американские горки и колесо обозрения, учёные, лаборатория и игра на санках, где энергию видно глазами.</p>
+          <a class="btn" href="https://claude.ai/artifact/YSgyYpjjmFqayqVohWdFej" target="_blank" rel="noopener">Открыть урок</a>
+        </article>
+        <article class="lesson">
+          <figure class="shot" style="margin:0 0 14px"><img src="img/l34_hydro.jpg" width="1100" height="734" alt="Иллюстрация из урока: гидроэлектростанция в разрезе" loading="lazy"></figure>
+          <div class="tag">Физика, 7 класс, урок 34</div>
+          <h3>Превращения энергии</h3>
+          <p>Как вода в ГЭС становится светом в доме, а тормоза нагреваются при торможении. Если пройти его вместе с уроком 35, видно, что курс идёт цепочкой.</p>
+          <a class="btn" href="https://claude.ai/artifact/NdYtqyAnr6zHoPjiPEpJdV" target="_blank" rel="noopener">Открыть урок</a>
+        </article>
+      </div>
+
+      <details class="all">
+        <summary>Все готовые уроки</summary>
+        <div class="cols">
+          <div>
+            <h3>Физика, 7 класс</h3>
+            <!--PHYS-->
+          </div>
+          <div class="bio">
+            <h3>Биология, 7 класс</h3>
+            <!--BIO-->
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="row split">
+    <div class="note"><b>40%</b>школьников Казахстана учатся в сельских школах</div>
+    <div class="body why-grid">
+      <div>
+        <h2>Хороший урок не должен зависеть от того, где живёт ребёнок</h2>
+        <p class="lead">Мы хотим, чтобы школьник в ауле получал такой же урок, как его ровесник в Астане или Алматы. И чтобы этот урок был и на казахском языке.</p>
+        <p>Уроку AIDE нужен только интернет и экран. Не нужны дорогие лаборатории, реактивы и оборудование: опыты проходят в симуляции, а домашние эксперименты делаются из того, что есть дома.</p>
+      </div>
+      <div>
+        <ul class="facts" style="grid-template-columns:1fr;margin-top:6px">
+          <li><strong>5 247 из ~8 000</strong>школ в Казахстане сельские. Каждая вторая из них малокомплектная.</li>
+          <li><strong>18 баллов</strong>разрыв по математике между городскими и сельскими школьниками в PISA-2022. В 2018 году было 22.</li>
+        </ul>
+        <p class="src" style="margin-top:14px">Источники: Министерство просвещения РК (<a href="https://rus.azattyq-ruhy.kz/news/77623-polovina-selskikh-shkol-kazakhstana-iavliaiutsia-malokomplektnymi/amp" target="_blank" rel="noopener">Azattyq Rýhy</a>), <a href="https://kazpravda.kz/n/razryv-v-znaniyah-mezhdu-gorodskimi-i-selskimi-shkolnikami-sokrashchaetsya-v-kazahstane/" target="_blank" rel="noopener">Казахстанская правда</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <div class="row split">
+    <div class="note">Как помочь</div>
+    <div class="body">
+      <h2>Три способа подарить детям хороший урок</h2>
+      <p class="lead">Деньги партнёров идут на уроки для детей: на доступ для школ, перевод и озвучку на казахский язык и новые темы. Раз в квартал мы присылаем отчёт, на что они ушли.</p>
+      <div class="ways">
+        <div class="way">
+          <h3>Урок на казахском</h3>
+          <div class="price">Цена по договорённости</div>
+          <dl>
+            <dt>Что делаем</dt><dd>Переводим и озвучиваем урок на казахский язык и выкладываем его бесплатно на YouTube.</dd>
+            <dt>Что получат дети</dt><dd>Урок на родном языке, который может посмотреть любой школьник страны.</dd>
+            <dt>Что получаете вы</dt><dd>Ваше имя или логотип в начале видео: «Сабақ … қолдауымен».</dd>
+          </dl>
+          <a class="btn" href="#contact">Обсудить</a>
+        </div>
+        <div class="way main">
+          <h3>Школа в подарок</h3>
+          <div class="price"><!--PRICE--></div>
+          <dl>
+            <dt>Что делаем</dt><dd>Подключаем сельскую школу к AIDE на учебный год, помогаем учителям начать работу.</dd>
+            <dt>Что получат дети</dt><dd>Все уроки AIDE в классе и дома, бесплатно для школы и родителей.</dd>
+            <dt>Что получаете вы</dt><dd>Школу, которую вы выбрали сами, благодарственное письмо и отчёт с фото уроков.</dd>
+          </dl>
+          <a class="btn solid" href="#contact">Подарить школе</a>
+        </div>
+        <div class="way">
+          <h3>Партнёр района или предмета</h3>
+          <div class="price">Цена по договорённости</div>
+          <dl>
+            <dt>Что делаем</dt><dd>Подключаем несколько школ вашего района или делаем новые уроки по предмету.</dd>
+            <dt>Что получат дети</dt><dd>Новые темы: физика 8–9 классов, полный курс биологии 7 класса.</dd>
+            <dt>Что получаете вы</dt><dd>Статус генерального партнёра на сайте, в уроках и видео.</dd>
+          </dl>
+          <a class="btn" href="#contact">Обсудить</a>
+        </div>
+      </div>
+
+      <h3 style="margin-top:44px">Что получает каждый партнёр</h3>
+      <ul class="gets">
+        <li>Имя или логотип в уроках и видео, которые вы поддержали.</li>
+        <li>Отчёт раз в квартал: какие школы подключены, сколько учеников занимается, что сделано на ваши деньги.</li>
+        <li>Благодарственное письмо от школы.</li>
+        <li>Фото и видео с уроков для ваших соцсетей и отчёта о социальной ответственности.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="youtube">
+  <div class="row split">
+    <div class="note" lang="kk">Қазақ тілінде</div>
+    <div class="body yt">
+      <div>
+        <h2>Первые уроки на казахском выходят на YouTube</h2>
+        <p class="lead">Бесплатно, без регистрации, для любого школьника. Начинаем с самых сильных уроков физики и биологии, а партнёры помогают выпускать новые.</p>
+        <div class="btns"><!--YT--></div>
+      </div>
+      <figure class="shot" style="margin:0">
+        <img src="img/l34_film.jpg" width="960" height="540" alt="Кадр из фильма урока «Превращения энергии»: санки на снежном склоне">
+        <figcaption>Кадр из фильма урока «Превращения энергии»</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="row split">
+    <div class="note">Что дальше</div>
+    <div class="body">
+      <h2>Куда мы идём</h2>
+      <ol class="plan">
+        <li class="now"><strong>Декабрь 2026</strong>Запуск AIDE в первой школе.</li>
+        <li><strong>Следующий шаг</strong>Первые уроки на казахском языке на YouTube.</li>
+        <li><strong>Дальше</strong>Новые классы: физика 8 и 9 класса, полный курс биологии 7 класса.</li>
+        <li><strong>С поддержкой партнёров</strong>Бесплатный доступ для сельских школ, начиная с тех районов, которые выберут партнёры.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="row split">
+    <div class="note">Команда</div>
+    <div class="body">
+      <h2>Кто делает AIDE</h2>
+      <div class="team">
+        <div class="person">
+          <h3>Руслан</h3>
+          <div class="tag">Сооснователь</div>
+          <p>Студент робототехники в Назарбаев Университете. Много лет в соревновательной робототехнике, представлял Казахстан на RoboCup 2023 в Южной Корее. Ведёт научно-популярный YouTube-канал.</p>
+        </div>
+        <div class="person">
+          <h3><!--CONAME--></h3>
+          <div class="tag"><!--COROLE--></div>
+          <p><!--COTEXT--></p>
+        </div>
+        <div class="mascot">
+          <img src="img/aktos.webp" width="300" height="294" alt="Щенок Ақтөс, маскот уроков AIDE">
+          Ақтөс, маскот уроков. Идёт с учеником через весь урок и подсказывает.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<section class="contact" id="contact">
+  <div class="page" style="padding-bottom:0">
+    <div class="row split">
+      <div class="note">Контакты</div>
+      <div class="body">
+        <h2>Давайте выберем школу, которой поможем первой</h2>
+        <p class="lead">Напишите нам, и мы покажем уроки вживую, ответим на вопросы и посчитаем, сколько школ и учеников получит ваша помощь.</p>
+        <div class="btns"><!--CONTACTS--></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="page">
+  <footer>
+    <div class="row">
+      <div class="note"></div>
+      <div class="body">
+        <p>AIDE, Казахстан, 2026. Фотографии в уроках взяты из Wikimedia Commons с указанием авторов, иллюстрации сделаны командой AIDE.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
