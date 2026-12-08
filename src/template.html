@@ -120,17 +120,6 @@ nav a:hover{color:var(--ink);text-decoration:underline}
 .cover.cal{background-color:#16285F}
 .cover .cn{position:absolute;top:10px;right:20px;font:700 clamp(72px,9vw,120px)/1 var(--display);color:rgba(255,255,255,.16)}
 .cover .ct{font:600 clamp(24px,2.6vw,34px)/1.1 var(--display);max-width:12ch;border-left:3px solid var(--red);padding-left:14px}
-details.all{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
-details.all summary{cursor:pointer;padding:16px 4px;font:600 18px/1.3 var(--body);color:var(--ink);list-style:none}
-details.all summary::-webkit-details-marker{display:none}
-details.all summary::after{content:" +";color:var(--red)}
-details[open].all summary::after{content:" −"}
-.cols{display:grid;grid-template-columns:2fr 1fr;gap:30px;padding:4px 4px 22px}
-.cols h3{font-size:19px;margin:6px 0 10px}
-.cols ol{margin:0;padding-left:26px;columns:2;column-gap:28px;font-size:15px;line-height:1.5}
-.cols .bio ol{columns:1}
-.cols li{break-inside:avoid;margin-bottom:5px}
-.cols li::marker{color:var(--muted)}
 
 /* why */
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
@@ -140,7 +129,7 @@ details[open].all summary::after{content:" −"}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
 .way{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);padding:22px 22px 24px;display:flex;flex-direction:column}
 .way.main{border-top-color:var(--red)}
-.way .price{font:700 24px/1.2 var(--display);color:var(--ink);margin:8px 0 14px}
+.way h3{margin-bottom:12px}
 .way dl{margin:0 0 18px;font-size:15px}
 .way dt{font-weight:600;margin-top:10px}
 .way dd{margin:2px 0 0;color:var(--muted)}
@@ -204,9 +193,7 @@ footer a{color:var(--muted)}
   .flow{grid-template-columns:1fr}
   .flow li,.flow li:nth-child(even){border-left:0;border-top:1px solid var(--line)}
   .flow li:first-child{border-top:0}
-  .cols{grid-template-columns:1fr}
-  .cols ol{columns:1}
-  .hero-media .phone{display:none}
+      .hero-media .phone{display:none}
   .hero-media{margin-bottom:10px}
   .btn{width:100%;justify-content:center}
   .lesson .btn,.way .btn{width:auto;align-self:stretch}
@@ -313,33 +300,20 @@ footer a{color:var(--muted)}
         </article>
         <article class="lesson">
           <figure class="shot" style="margin:0 0 14px"><img style="object-position:left center" src="img/l40_sky.jpg" width="1136" height="564" alt="Урок «Наука о небесных телах»: ночное небо над степью под Алматы и звезда Темірқазық" loading="lazy"></figure>
-          <div class="tag">Физика, 7 класс, урок 40</div>
+          <div class="tag">Физика, 7 класс</div>
           <h3>Наука о небесных телах</h3>
           <p>Ночное небо над степью под Алматы. Почему всё небо вращается вокруг одной звезды, Темірқазық, как по Большой Медведице узнать время и как человек полетел в космос.</p>
           <a class="btn" href="https://claude.ai/artifact/JVmiQcyj2VWEumLmixiVhV" target="_blank" rel="noopener">Открыть урок</a>
         </article>
         <article class="lesson">
           <figure class="shot" style="margin:0 0 14px"><img style="object-position:left center" src="img/l42_calendar.jpg" width="1136" height="564" alt="Урок «Основы календаря»: модель Солнца, Земли и Луны с датами Наурыза и солнцестояний" loading="lazy"></figure>
-          <div class="tag">Физика, 7 класс, урок 42</div>
+          <div class="tag">Физика, 7 класс</div>
           <h3>Основы календаря</h3>
           <p>Откуда взялись сутки, месяц и год. Живая модель Солнца, Земли и Луны с Наурызом и солнцестояниями, фазы Луны, солнечные часы и устройство календаря.</p>
           <a class="btn" href="https://claude.ai/artifact/N6SVcGGPirgPcRh3xD1UuP" target="_blank" rel="noopener">Открыть урок</a>
         </article>
       </div>
 
-      <details class="all">
-        <summary>Все готовые уроки</summary>
-        <div class="cols">
-          <div>
-            <h3>Физика, 7 класс</h3>
-            <!--PHYS-->
-          </div>
-          <div class="bio">
-            <h3>Биология, 7 класс</h3>
-            <!--BIO-->
-          </div>
-        </div>
-      </details>
     </div>
   </div>
 </section>
@@ -373,7 +347,6 @@ footer a{color:var(--muted)}
       <div class="ways">
         <div class="way">
           <h3>Урок на казахском</h3>
-          <div class="price">Цена по договорённости</div>
           <dl>
             <dt>Что делаем</dt><dd>Переводим и озвучиваем урок на казахский язык и выкладываем его бесплатно на YouTube.</dd>
             <dt>Что получат дети</dt><dd>Урок на родном языке, который может посмотреть любой школьник страны.</dd>
@@ -383,7 +356,6 @@ footer a{color:var(--muted)}
         </div>
         <div class="way main">
           <h3>Школа в подарок</h3>
-          <div class="price"><!--PRICE--></div>
           <dl>
             <dt>Что делаем</dt><dd>Подключаем сельскую школу к AIDE на учебный год, помогаем учителям начать работу.</dd>
             <dt>Что получат дети</dt><dd>Все уроки AIDE в классе и дома, бесплатно для школы и родителей.</dd>
@@ -393,7 +365,6 @@ footer a{color:var(--muted)}
         </div>
         <div class="way">
           <h3>Партнёр района или предмета</h3>
-          <div class="price">Цена по договорённости</div>
           <dl>
             <dt>Что делаем</dt><dd>Подключаем несколько школ вашего района или делаем новые уроки по предмету.</dd>
             <dt>Что получат дети</dt><dd>Новые темы: физика 8–9 классов, полный курс биологии 7 класса.</dd>
@@ -424,8 +395,8 @@ footer a{color:var(--muted)}
         <div class="btns"><!--YT--></div>
       </div>
       <figure class="shot" style="margin:0">
-        <img src="img/l34_film.jpg" width="960" height="540" alt="Кадр из фильма урока «Превращения энергии»: санки на снежном склоне">
-        <figcaption>Кадр из фильма урока «Превращения энергии»</figcaption>
+        <img src="img/l35_film.jpg" width="960" height="540" alt="Кадр из фильма урока «Закон сохранения энергии»: американские горки на закате в горах">
+        <figcaption>Кадр из фильма урока «Закон сохранения энергии»</figcaption>
       </figure>
     </div>
   </div>
@@ -453,14 +424,14 @@ footer a{color:var(--muted)}
       <h2>Кто делает AIDE</h2>
       <div class="team">
         <div class="person">
-          <h3>Руслан</h3>
-          <div class="tag">Сооснователь</div>
-          <p>Студент робототехники в Назарбаев Университете. Много лет в соревновательной робототехнике, представлял Казахстан на RoboCup 2023 в Южной Корее. Ведёт научно-популярный YouTube-канал.</p>
+          <h3>Абдулла Мурзахметов</h3>
+          <div class="tag">Основатель</div>
+          <p>Основатель проекта AIDE, учитель STEM и естественных наук. Наставник Руслана.</p>
         </div>
         <div class="person">
-          <h3><!--CONAME--></h3>
-          <div class="tag"><!--COROLE--></div>
-          <p><!--COTEXT--></p>
+          <h3>Руслан</h3>
+          <div class="tag">Сооснователь</div>
+          <p>Студент Назарбаев Университета.</p>
         </div>
         <div class="mascot">
           <img src="img/aktos.webp" width="300" height="294" alt="Щенок Ақтөс, маскот уроков AIDE">

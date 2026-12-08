@@ -120,17 +120,6 @@ nav a:hover{color:var(--ink);text-decoration:underline}
 .cover.cal{background-color:#16285F}
 .cover .cn{position:absolute;top:10px;right:20px;font:700 clamp(72px,9vw,120px)/1 var(--display);color:rgba(255,255,255,.16)}
 .cover .ct{font:600 clamp(24px,2.6vw,34px)/1.1 var(--display);max-width:12ch;border-left:3px solid var(--red);padding-left:14px}
-details.all{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
-details.all summary{cursor:pointer;padding:16px 4px;font:600 18px/1.3 var(--body);color:var(--ink);list-style:none}
-details.all summary::-webkit-details-marker{display:none}
-details.all summary::after{content:" +";color:var(--red)}
-details[open].all summary::after{content:" −"}
-.cols{display:grid;grid-template-columns:2fr 1fr;gap:30px;padding:4px 4px 22px}
-.cols h3{font-size:19px;margin:6px 0 10px}
-.cols ol{margin:0;padding-left:26px;columns:2;column-gap:28px;font-size:15px;line-height:1.5}
-.cols .bio ol{columns:1}
-.cols li{break-inside:avoid;margin-bottom:5px}
-.cols li::marker{color:var(--muted)}
 
 /* why */
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
@@ -140,7 +129,7 @@ details[open].all summary::after{content:" −"}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
 .way{background:#fff;border:1px solid var(--line);border-top:4px solid var(--ink);padding:22px 22px 24px;display:flex;flex-direction:column}
 .way.main{border-top-color:var(--red)}
-.way .price{font:700 24px/1.2 var(--display);color:var(--ink);margin:8px 0 14px}
+.way h3{margin-bottom:12px}
 .way dl{margin:0 0 18px;font-size:15px}
 .way dt{font-weight:600;margin-top:10px}
 .way dd{margin:2px 0 0;color:var(--muted)}
@@ -204,9 +193,7 @@ footer a{color:var(--muted)}
   .flow{grid-template-columns:1fr}
   .flow li,.flow li:nth-child(even){border-left:0;border-top:1px solid var(--line)}
   .flow li:first-child{border-top:0}
-  .cols{grid-template-columns:1fr}
-  .cols ol{columns:1}
-  .hero-media .phone{display:none}
+      .hero-media .phone{display:none}
   .hero-media{margin-bottom:10px}
   .btn{width:100%;justify-content:center}
   .lesson .btn,.way .btn{width:auto;align-self:stretch}
@@ -313,86 +300,20 @@ footer a{color:var(--muted)}
         </article>
         <article class="lesson">
           <figure class="shot" style="margin:0 0 14px"><img style="object-position:left center" src="img/l40_sky.jpg" width="1136" height="564" alt="Урок «Наука о небесных телах»: ночное небо над степью под Алматы и звезда Темірқазық" loading="lazy"></figure>
-          <div class="tag">Физика, 7 класс, урок 40</div>
+          <div class="tag">Физика, 7 класс</div>
           <h3>Наука о небесных телах</h3>
           <p>Ночное небо над степью под Алматы. Почему всё небо вращается вокруг одной звезды, Темірқазық, как по Большой Медведице узнать время и как человек полетел в космос.</p>
           <a class="btn" href="https://claude.ai/artifact/JVmiQcyj2VWEumLmixiVhV" target="_blank" rel="noopener">Открыть урок</a>
         </article>
         <article class="lesson">
           <figure class="shot" style="margin:0 0 14px"><img style="object-position:left center" src="img/l42_calendar.jpg" width="1136" height="564" alt="Урок «Основы календаря»: модель Солнца, Земли и Луны с датами Наурыза и солнцестояний" loading="lazy"></figure>
-          <div class="tag">Физика, 7 класс, урок 42</div>
+          <div class="tag">Физика, 7 класс</div>
           <h3>Основы календаря</h3>
           <p>Откуда взялись сутки, месяц и год. Живая модель Солнца, Земли и Луны с Наурызом и солнцестояниями, фазы Луны, солнечные часы и устройство календаря.</p>
           <a class="btn" href="https://claude.ai/artifact/N6SVcGGPirgPcRh3xD1UuP" target="_blank" rel="noopener">Открыть урок</a>
         </article>
       </div>
 
-      <details class="all">
-        <summary>Все готовые уроки</summary>
-        <div class="cols">
-          <div>
-            <h3>Физика, 7 класс</h3>
-            <ol>
-<li><a href="https://claude.ai/artifact/FSNXByn6SJnJorKRcqtx4z" target="_blank" rel="noopener">Физика — наука о природе</a></li>
-<li><a href="https://claude.ai/artifact/R23FFDyP8vtGBfj5Ci34AU" target="_blank" rel="noopener">Научные методы изучения природы</a></li>
-<li><a href="https://claude.ai/artifact/NhRsSu1oZRtwkTff1LD9uJ" target="_blank" rel="noopener">Физические величины</a></li>
-<li><a href="https://claude.ai/artifact/SDNG5CaXdBHtqN892SZD1B" target="_blank" rel="noopener">Точность измерений</a></li>
-<li><a href="https://claude.ai/artifact/1rTvsdZVpM72mLqxQhnUi8" target="_blank" rel="noopener">Векторы и скаляры</a></li>
-<li><a href="https://claude.ai/artifact/5861YKLwiyokvAgg8V92sC" target="_blank" rel="noopener">Механическое движение</a></li>
-<li><a href="https://claude.ai/artifact/3CJff3BryBo8cNhiBRZuDA" target="_blank" rel="noopener">Относительность движения</a></li>
-<li><a href="https://claude.ai/artifact/4MxSjwj9Fu9pKGkBnkcDzj" target="_blank" rel="noopener">Равномерное и неравномерное движение</a></li>
-<li><a href="https://claude.ai/artifact/5S2yxL7T1agVb4bKrgydC3" target="_blank" rel="noopener">Графики движения</a></li>
-<li><a href="https://claude.ai/artifact/C3Q7RDXYjBDERgmkZeQjBf" target="_blank" rel="noopener">Молекулярное строение вещества</a></li>
-<li><a href="https://claude.ai/artifact/WHQxUL1g2WqzCG9yjPrDTs" target="_blank" rel="noopener">Движение молекул. Диффузия. Взаимодействие тел</a></li>
-<li><a href="https://claude.ai/artifact/7G8Ve2C93WkHjeDVRNPoEn" target="_blank" rel="noopener">Инерция. Масса тела</a></li>
-<li><a href="https://claude.ai/artifact/RVAgwg3PNnNp47nD8AGgnJ" target="_blank" rel="noopener">Плотность вещества</a></li>
-<li><a href="https://claude.ai/artifact/Reo6YQoUk3CfyZbamGBHh7" target="_blank" rel="noopener">Инерция в жизни</a></li>
-<li><a href="https://claude.ai/artifact/7G9uaJhecTpEk86vH5uhmf" target="_blank" rel="noopener">Сила</a></li>
-<li><a href="https://claude.ai/artifact/Er7DUhjMCcnM1J1NkmnSRk" target="_blank" rel="noopener">Сила тяжести</a></li>
-<li><a href="https://claude.ai/artifact/RVnYZ8ve2smWn4KcJDt9Qa" target="_blank" rel="noopener">Вес тела</a></li>
-<li><a href="https://claude.ai/artifact/Xs9fqyxNSPKVXSgQF5PV3F" target="_blank" rel="noopener">Деформация. Сила упругости</a></li>
-<li><a href="https://claude.ai/artifact/91hWzE9RbdtqAAGfshJpRQ" target="_blank" rel="noopener">Закон Гука</a></li>
-<li><a href="https://claude.ai/artifact/8PZVois5dTn8d7KTgqhHwF" target="_blank" rel="noopener">Сила трения</a></li>
-<li><a href="https://claude.ai/artifact/9ws69jBehshnmvem4N4aHX" target="_blank" rel="noopener">Сложение сил</a></li>
-<li><a href="https://claude.ai/artifact/DuFHSfdFrV7G7TTDTcZ4ph" target="_blank" rel="noopener">Давление</a></li>
-<li><a href="https://claude.ai/artifact/EoY9qtozhi4zsw3zzhDJo6" target="_blank" rel="noopener">Давление в жидкостях и газах. Закон Паскаля</a></li>
-<li><a href="https://claude.ai/artifact/ADaNqJ9EbdFQd6jr8Kkr54" target="_blank" rel="noopener">Гидростатическое давление</a></li>
-<li><a href="https://claude.ai/artifact/H6SEayuNVk1AfNKvjY2iVQ" target="_blank" rel="noopener">Сообщающиеся сосуды</a></li>
-<li><a href="https://claude.ai/artifact/RKd929wbJ7CvQXDECmbcEo" target="_blank" rel="noopener">Гидравлические машины</a></li>
-<li><a href="https://claude.ai/artifact/EwcGSDY8Tn3nqyaT3cuapa" target="_blank" rel="noopener">Атмосферное давление</a></li>
-<li><a href="https://claude.ai/artifact/YaWcQ9gCkGF4iKrzhzbwyy" target="_blank" rel="noopener">Измерение атмосферного давления. Барометры</a></li>
-<li><a href="https://claude.ai/artifact/QyDLKmHrA3WEvDLkQDmXsu" target="_blank" rel="noopener">Манометры. Насосы</a></li>
-<li><a href="https://claude.ai/artifact/SSx2v6Vjn2g54QiG6YpwGt" target="_blank" rel="noopener">Сила Архимеда</a></li>
-<li><a href="https://claude.ai/artifact/4MbgmuSN4x7r3D2vrJSUUw" target="_blank" rel="noopener">Плавание тел</a></li>
-<li><a href="https://claude.ai/artifact/Dx9169MkgAgSWpm6jVriTT" target="_blank" rel="noopener">Механическая работа. Мощность</a></li>
-<li>Энергия. Кинетическая и потенциальная энергия <span class="muted">(скоро)</span></li>
-<li><a href="https://claude.ai/artifact/NdYtqyAnr6zHoPjiPEpJdV" target="_blank" rel="noopener">Превращения энергии</a></li>
-<li><a href="https://claude.ai/artifact/YSgyYpjjmFqayqVohWdFej" target="_blank" rel="noopener">Закон сохранения энергии</a></li>
-<li><a href="https://claude.ai/artifact/MCkF6ckGoeFcscrwttPLHT" target="_blank" rel="noopener">Простые механизмы</a></li>
-<li><a href="https://claude.ai/artifact/M1JuhjNJFQ8gmGb3kMiGsc" target="_blank" rel="noopener">Движение тела и его центра масс</a></li>
-<li><a href="https://claude.ai/artifact/SVnuUygVN2888HcjKzgXzZ" target="_blank" rel="noopener">Условие равновесия рычага</a></li>
-<li><a href="https://claude.ai/artifact/U2H3CnDaHdsXKVE8sSoPSN" target="_blank" rel="noopener">КПД простых механизмов</a></li>
-<li><a href="https://claude.ai/artifact/JVmiQcyj2VWEumLmixiVhV" target="_blank" rel="noopener">Наука о небесных телах</a></li>
-<li><a href="https://claude.ai/artifact/AZ8qhPDYuGDDp3qbrnPaGJ" target="_blank" rel="noopener">Солнечная система</a></li>
-<li><a href="https://claude.ai/artifact/N6SVcGGPirgPcRh3xD1UuP" target="_blank" rel="noopener">Основы календаря</a></li>
-</ol>
-          </div>
-          <div class="bio">
-            <h3>Биология, 7 класс</h3>
-            <ol>
-<li><a href="https://claude.ai/artifact/J9U1u8SrbAtTdtQ3xMus9b" target="_blank" rel="noopener">Экосистемы Казахстана (3D)</a></li>
-<li><a href="https://claude.ai/artifact/2BsUC9qiVyNzspW7E2iXyH" target="_blank" rel="noopener">Антропогенный фактор</a></li>
-<li><a href="https://claude.ai/artifact/2UGQAD895t8FxqXpi4ogVd" target="_blank" rel="noopener">Экологические сукцессии</a></li>
-<li><a href="https://claude.ai/artifact/94QGeu5QkYY5eohrPq8pzV" target="_blank" rel="noopener">Особо охраняемые территории Казахстана</a></li>
-<li><a href="https://claude.ai/artifact/WiRCfZkmPjiJDkRAPFBBoU" target="_blank" rel="noopener">Красная книга Республики Казахстан</a></li>
-<li><a href="https://claude.ai/artifact/QFqHKVB9jXoYmabH87ULpa" target="_blank" rel="noopener">Царства живых организмов</a></li>
-<li><a href="https://claude.ai/artifact/6CjLE6MneTXdXyFE8PZwKt" target="_blank" rel="noopener">Внешнее строение беспозвоночных и позвоночных</a></li>
-<li><a href="https://claude.ai/artifact/EsRRjfutQjbkKuFyW7iARJ" target="_blank" rel="noopener">Дихотомический метод</a></li>
-<li><a href="https://claude.ai/artifact/E25vnHezXY4y55SR6tDvx7" target="_blank" rel="noopener">Клетка. Растительная и животная клетка</a></li>
-</ol>
-          </div>
-        </div>
-      </details>
     </div>
   </div>
 </section>
@@ -426,7 +347,6 @@ footer a{color:var(--muted)}
       <div class="ways">
         <div class="way">
           <h3>Урок на казахском</h3>
-          <div class="price">Цена по договорённости</div>
           <dl>
             <dt>Что делаем</dt><dd>Переводим и озвучиваем урок на казахский язык и выкладываем его бесплатно на YouTube.</dd>
             <dt>Что получат дети</dt><dd>Урок на родном языке, который может посмотреть любой школьник страны.</dd>
@@ -436,7 +356,6 @@ footer a{color:var(--muted)}
         </div>
         <div class="way main">
           <h3>Школа в подарок</h3>
-          <div class="price">≈ 1 000 000 ₸ в год</div>
           <dl>
             <dt>Что делаем</dt><dd>Подключаем сельскую школу к AIDE на учебный год, помогаем учителям начать работу.</dd>
             <dt>Что получат дети</dt><dd>Все уроки AIDE в классе и дома, бесплатно для школы и родителей.</dd>
@@ -446,7 +365,6 @@ footer a{color:var(--muted)}
         </div>
         <div class="way">
           <h3>Партнёр района или предмета</h3>
-          <div class="price">Цена по договорённости</div>
           <dl>
             <dt>Что делаем</dt><dd>Подключаем несколько школ вашего района или делаем новые уроки по предмету.</dd>
             <dt>Что получат дети</dt><dd>Новые темы: физика 8–9 классов, полный курс биологии 7 класса.</dd>
@@ -477,8 +395,8 @@ footer a{color:var(--muted)}
         <div class="btns"><a class="btn" aria-disabled="true">Канал скоро откроется</a></div>
       </div>
       <figure class="shot" style="margin:0">
-        <img src="img/l34_film.jpg" width="960" height="540" alt="Кадр из фильма урока «Превращения энергии»: санки на снежном склоне">
-        <figcaption>Кадр из фильма урока «Превращения энергии»</figcaption>
+        <img src="img/l35_film.jpg" width="960" height="540" alt="Кадр из фильма урока «Закон сохранения энергии»: американские горки на закате в горах">
+        <figcaption>Кадр из фильма урока «Закон сохранения энергии»</figcaption>
       </figure>
     </div>
   </div>
@@ -506,14 +424,14 @@ footer a{color:var(--muted)}
       <h2>Кто делает AIDE</h2>
       <div class="team">
         <div class="person">
-          <h3>Руслан</h3>
-          <div class="tag">Сооснователь</div>
-          <p>Студент робототехники в Назарбаев Университете. Много лет в соревновательной робототехнике, представлял Казахстан на RoboCup 2023 в Южной Корее. Ведёт научно-популярный YouTube-канал.</p>
+          <h3>Абдулла Мурзахметов</h3>
+          <div class="tag">Основатель</div>
+          <p>Основатель проекта AIDE, учитель STEM и естественных наук. Наставник Руслана.</p>
         </div>
         <div class="person">
-          <h3>Второй сооснователь</h3>
+          <h3>Руслан</h3>
           <div class="tag">Сооснователь</div>
-          <p>Наставник Руслана, вместе с ним ведёт AIDE.</p>
+          <p>Студент Назарбаев Университета.</p>
         </div>
         <div class="mascot">
           <img src="img/aktos.webp" width="300" height="294" alt="Щенок Ақтөс, маскот уроков AIDE">
