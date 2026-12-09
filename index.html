@@ -199,6 +199,14 @@ footer a{color:var(--muted)}
   .lesson .btn,.way .btn{width:auto;align-self:stretch}
 }
 </style>
+<script>
+/* ссылка всегда открывается с начала страницы */
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+function aideTop(){window.scrollTo(0,0)}
+window.addEventListener('load',aideTop);
+window.addEventListener('pageshow',function(e){if(e.persisted)aideTop()});
+</script>
 </head>
 <body>
 <div class="page">
@@ -475,5 +483,14 @@ footer a{color:var(--muted)}
     </div>
   </footer>
 </div>
+<script>
+/* переходы по разделам без #якоря в адресе, чтобы скопированная ссылка вела на начало */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var id=a.getAttribute('href').slice(1), el=id?document.getElementById(id):null; if(!el) return;
+  e.preventDefault();
+  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+</script>
 </body>
 </html>
