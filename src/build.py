@@ -9,12 +9,12 @@ CONFIG = {
 }
 c = CONFIG
 btns = []
-if c["whatsapp"]: btns.append(f'<a class="btn solid" href="https://wa.me/{c["whatsapp"]}" target="_blank" rel="noopener">Написать в WhatsApp</a>')
+if c["whatsapp"]: btns.append(f'<a class="btn sun" href="https://wa.me/{c["whatsapp"]}" target="_blank" rel="noopener">Написать в WhatsApp</a>')
 if c["whatsapp"]: btns.append(f'<a class="btn" href="tel:+{c["whatsapp"]}">Позвонить: +7 708 692 65 76</a>')
 if c["telegram"]: btns.append(f'<a class="btn" href="https://t.me/{c["telegram"]}" target="_blank" rel="noopener">Написать в Telegram</a>')
 if c["email"]: btns.append(f'<a class="btn" href="mailto:{c["email"]}">{html.escape(c["email"])}</a>')
 if not btns: btns.append('<a class="btn" aria-disabled="true">Контакты скоро появятся</a>')
-yt = (f'<a class="btn solid" href="{c["youtube"]}" target="_blank" rel="noopener">Смотреть на YouTube</a>' if c["youtube"]
+yt = (f'<a class="btn sun" href="{c["youtube"]}" target="_blank" rel="noopener">Смотреть на YouTube</a>' if c["youtube"]
       else '<a class="btn" aria-disabled="true">Канал скоро откроется</a>')
 s = (ROOT/"src/template.html").read_text()
 for k, v in {"<!--YT-->": yt, "<!--CONTACTS-->": "\n".join(btns)}.items():
