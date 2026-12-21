@@ -22,10 +22,3 @@ for k, v in {"<!--YT-->": yt, "<!--CONTACTS-->": "\n".join(btns)}.items():
 (ROOT/"index.html").write_text(s)
 print("ok", len(s))
 
-# английская страница для Anthropic: тот же CSS, что и у главной
-import re as _re
-css = _re.search(r"<style>.*?</style>", s, _re.S).group(0)
-a = (ROOT/"src/anthropic.html").read_text().replace("<!--CSS-->", css)
-(ROOT/"anthropic").mkdir(exist_ok=True)
-(ROOT/"anthropic/index.html").write_text(a)
-print("ok anthropic", len(a))
