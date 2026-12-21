@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIDE — application to Anthropic</title>
+<meta name="description" content="AIDE: two people and Claude building interactive science lessons for schools in Kazakhstan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIDE — two people and Claude, 108 interactive lessons">
+<meta property="og:description" content="Interactive science lessons for schools in Kazakhstan, built with Claude.">
+<meta property="og:image" content="https://ruslanogay.github.io/aide/img/b43.jpg">
+<meta property="og:url" content="https://ruslanogay.github.io/aide/anthropic/">
+<meta name="theme-color" content="#1D4435">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Rubik:wght@500;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+:root{
+  --pine:#1D4435;
+  --pine-2:#163628;
+  --paper:#F3F6F4;
+  --white:#FFFFFF;
+  --ink:#13201A;
+  --muted:#53635B;
+  --on-pine:#D5E3DB;
+  --sun:#F4C243;
+  --line:#CBD8D0;
+  --display:"Rubik","Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.015em}
+h1{font-weight:800;font-size:clamp(40px,4.7vw,62px);line-height:1}
+h2{font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.02;max-width:18ch}
+h3{font-weight:700;font-size:23px;line-height:1.15}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:clamp(18px,1.55vw,21px);line-height:1.55}
+section{padding:96px 0}
+
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--white);color:var(--ink);border:2px solid var(--ink);
+  border-radius:999px;padding:6px 14px;font:700 14px/1.2 var(--display);white-space:nowrap}
+.tag{display:inline-block;font:700 15px/1.2 var(--display);color:var(--pine);margin-bottom:10px}
+
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:999px;
+  font:700 16px/1.2 var(--display);text-decoration:none;border:2px solid var(--ink);background:var(--white);color:var(--ink);
+  box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.sun{background:var(--sun)}
+.btn[aria-disabled="true"]{box-shadow:none;color:var(--muted);border-color:var(--line);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font:800 24px/1 var(--display);letter-spacing:.04em;text-decoration:none}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font:500 15px/1 var(--body);padding:10px 12px;border-radius:999px}
+.top nav a:hover{background:var(--paper)}
+.top .btn{min-height:42px;padding:8px 18px;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+
+.hero{background:var(--pine);color:var(--white);padding:72px 0 110px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.kz{font:500 16px/1.4 var(--body);color:var(--on-pine);margin-bottom:22px}
+.hero h1{color:var(--white)}
+.hero .lead{color:var(--on-pine);margin-top:26px}
+.count{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:32px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22)}
+.count div{font:500 15px/1.35 var(--body);color:var(--on-pine);max-width:15ch}
+.count b{display:block;font:800 36px/1 var(--display);color:var(--white);margin-bottom:6px;white-space:nowrap}
+
+.stack{position:relative;aspect-ratio:1271/647;margin:20px 0 30px 20px}
+.cover{position:absolute;inset:0;border-radius:16px;overflow:hidden;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#0d1a20}
+.cover img{width:100%;height:100%;object-fit:cover}
+.stack .pill{position:absolute;z-index:3}
+.stack .pill::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:var(--sun);flex:none}
+.p-hook{left:-22px;top:-18px}
+.p-3d{right:18px;bottom:-20px}
+@media (prefers-reduced-motion:no-preference){
+      .stack .pill{animation:pop .4s .9s both}
+}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end;margin-bottom:46px}
+.intro p{margin:0}
+
+.facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.facts li{background:var(--white);border:2px solid var(--ink);border-radius:18px;padding:24px}
+.facts strong{display:block;font:800 26px/1.1 var(--display);margin-bottom:8px}
+.facts span{color:var(--muted);font-size:16px}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:var(--ink)}
+.steps li{counter-increment:s;position:relative;padding-right:18px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;
+  background:var(--white);border:2px solid var(--ink);font:800 22px/1 var(--display);margin-bottom:18px;position:relative}
+.steps li:first-child::before{background:var(--sun)}
+.steps strong{display:block;font:700 20px/1.2 var(--display);margin-bottom:6px}
+.steps span{display:block;font-size:15px;color:var(--muted);line-height:1.5}
+
+.sheet{background:var(--pine);color:var(--white)}
+.sheet h2{color:var(--white)}
+.sheet .lead,.sheet p{color:var(--on-pine)}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.chat{background:var(--pine-2);border:2px solid var(--ink);border-radius:22px;padding:26px;box-shadow:8px 8px 0 var(--ink)}
+.msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:16px;line-height:1.45;margin-bottom:12px;border:2px solid var(--ink)}
+.msg.me{margin-left:auto;background:var(--sun);color:var(--ink);border-bottom-right-radius:6px}
+.msg.ai{background:var(--white);color:var(--ink);border-bottom-left-radius:6px}
+.msg.ai b{font-family:var(--display)}
+.chat small{display:block;color:var(--on-pine);font-size:13px;margin-top:6px}
+.ai-points{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.ai-points li{padding-left:28px;position:relative;color:var(--on-pine)}
+.ai-points li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}
+.ai-points b{color:var(--white);font-family:var(--display);font-weight:700}
+
+.lesson-main{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch}
+.lessons-side{display:contents}
+.lesson{background:var(--white);border:2px solid var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink)}
+.lesson figure{margin:0;border-bottom:2px solid var(--ink);background:#0d1a20}
+.lesson figure img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:left center}
+.lesson .in{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.lesson h3{margin-bottom:8px}
+.lesson p{font-size:16px;color:var(--muted)}
+.lesson .btn{align-self:flex-start;margin-top:auto;min-height:46px;box-shadow:3px 3px 0 var(--ink)}
+.phys-h{margin:60px 0 22px}
+.phys-h h3{font-size:28px}
+.phys{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.big-num{border-top:2px solid rgba(255,255,255,.5);padding:18px 0 22px;color:var(--on-pine)}
+.big-num b{display:block;font:800 clamp(36px,4.6vw,60px)/1 var(--display);margin-bottom:8px;color:var(--white)}
+.big-num:first-child b{color:var(--sun)}
+.src{font-size:13px}
+.src a{color:inherit}
+
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.way{background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.way.main{background:var(--sun);box-shadow:8px 8px 0 var(--ink)}
+.way h3{margin-bottom:16px}
+.way dl{margin:0 0 22px;font-size:16px}
+.way dt{font-weight:600;margin-top:12px}
+.way dd{margin:3px 0 0;color:var(--muted)}
+.way.main dd{color:#3c3412}
+.way .btn{margin-top:auto;align-self:flex-start;min-height:46px;box-shadow:3px 3px 0 var(--ink)}
+
+.yt{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.yt .kz{color:var(--pine);font-weight:600}
+.frame{margin:0;border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);background:#000}
+.frame figcaption{background:var(--white);border-top:2px solid var(--ink);padding:10px 16px;font-size:14px;color:var(--muted)}
+
+.plan{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.plan li{padding:22px 20px 0 0;position:relative}
+.plan li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.plan li.now::before{background:var(--sun)}
+.plan strong{display:block;font:700 19px/1.2 var(--display);margin-bottom:6px}
+.plan span{color:var(--muted);font-size:16px}
+
+.team{display:grid;grid-template-columns:1fr 1fr 220px;gap:28px;align-items:stretch;margin-top:40px}
+.person{background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:26px}
+.person h3{font-size:25px;margin-bottom:6px}
+.person p{color:var(--muted);font-size:16px;margin:0}
+.mascot{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--muted)}
+.mascot img{width:170px;image-rendering:pixelated;margin-bottom:6px}
+
+.contact{background:var(--pine);color:var(--white);padding:96px 0}
+.contact h2{color:var(--white);max-width:16ch}
+.contact .lead{color:var(--on-pine);margin-top:22px}
+.who{font:700 17px/1.3 var(--display);color:var(--white);margin:26px 0 0}
+.contact .btns{margin-top:14px}
+footer{background:var(--pine-2);color:var(--on-pine);font-size:13px;padding:22px 0}
+
+.gap-top-0{padding-top:0}
+.h2-space{margin-bottom:46px}
+
+@media (max-width:1020px){
+  .hero-grid,.ai-grid,.why-grid,.yt,.intro,.lesson-main{grid-template-columns:1fr}
+  .intro{gap:18px}
+  .stack{max-width:660px;margin:30px 0 30px 14px}
+  .lesson-main{grid-template-columns:1fr 1fr}
+  .ways,.facts{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:18px}
+  .steps::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto}
+  .steps li{display:grid;grid-template-columns:56px 1fr;column-gap:18px;padding:0}
+  .steps li::before{margin:0;grid-row:span 2}
+  .plan{grid-template-columns:1fr 1fr;row-gap:30px}
+  .team{grid-template-columns:1fr 1fr}
+  .mascot{grid-column:1/-1}
+  .top nav{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section,.contact{padding:64px 0}
+  .gap-top-0{padding-top:0}
+  .wrap{padding:0 18px}
+  .hero{padding:44px 0 80px}
+  .stack{margin:34px 0 30px 8px}
+      .lesson-main{grid-template-columns:1fr}
+  .p-hook{left:-10px;top:-16px}
+  .p-3d{right:8px;bottom:-18px}
+  .pill{font-size:13px;padding:5px 11px}
+  .phys,.team,.plan{grid-template-columns:1fr}
+  .btns .btn{width:100%}
+  .lesson .btn,.way .btn{width:auto;align-self:stretch}
+  .count{grid-template-columns:repeat(3,auto);gap:18px}
+  .count b{font-size:26px}
+  .count div{font-size:13px}
+}
+</style>
+<style>
+/* только для этой страницы */
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:24px;position:relative}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);font:800 19px/1 var(--display);margin-bottom:14px}
+.flow h3{font-size:21px;margin-bottom:6px}
+.flow .who{font:700 14px/1.2 var(--display);color:var(--pine);margin:0 0 10px}
+.flow p{font-size:15px;color:var(--muted);margin:0}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.skills .pill{white-space:normal}
+.speed{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:10px}
+.speed .big-num{padding-right:24px}
+.max-list{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.max-list li{background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:24px}
+.max-list strong{display:block;font:700 21px/1.2 var(--display);margin-bottom:6px}
+.max-list span{color:var(--muted);font-size:16px}
+.links{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.links a{display:block;text-decoration:none}
+.links .lesson .in{padding:18px 20px 20px}
+.quote{font:700 clamp(22px,2.4vw,30px)/1.3 var(--display);max-width:30ch;margin:0}
+@media (max-width:1020px){.flow{grid-template-columns:1fr 1fr}.links{grid-template-columns:1fr 1fr}.speed{grid-template-columns:1fr}}
+@media (max-width:640px){.flow,.links,.max-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AIDE, back to top">AIDE</a>
+    <nav aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#built">What we built</a>
+      <a href="#claude">How we use Claude</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="btn sun" href="#lessons">See the lessons</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kz">Application to Anthropic, December 2026</p>
+      <h1>Two people and Claude built 108 interactive lessons</h1>
+      <p class="lead">AIDE makes science lessons for schools in Kazakhstan that students go through themselves instead of memorizing. Every lesson has a hook question, interactive 3D models, a game and an AI assistant. Claude is our whole studio: design, code, 3D, video scripts and quality control.</p>
+      <div class="btns">
+        <a class="btn sun" href="https://claude.ai/artifact/EzVxMM2S4GiNm6HWWmdhQZ" target="_blank" rel="noopener">Open a lesson</a>
+        <a class="btn" href="#claude">How we use Claude</a>
+      </div>
+      <div class="count">
+        <div><b>66</b>biology lessons, 7th grade</div>
+        <div><b>42</b>physics lessons, 7th grade</div>
+        <div><b>2</b>people on the team</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="cover c1"><img src="../img/b43.jpg" width="1271" height="647" alt="Cover of the lesson “The brain”: a sleeping person with lungs, brain and cerebellum shown in 3D, and the question “Who breathes for you while you sleep?”"></div>
+      <span class="pill p-hook">A hook question</span>
+      <span class="pill p-3d">3D model built from an anatomy atlas</span>
+    </div>
+  </div>
+</section>
+
+<section id="problem" class="sheet">
+  <div class="wrap why-grid">
+    <div>
+      <h2>A good lesson should not depend on where a child lives</h2>
+      <p class="lead" style="margin-top:22px">In Kazakhstan, interactive labs and strong visual material rarely reach village schools, and good science content in Kazakh is scarce. One teacher cannot answer every student’s question in a 45-minute lesson, and at home a stuck student usually has no one to ask.</p>
+      <p>An AIDE lesson needs only a screen and the internet. Experiments run as simulations, and home experiments use things every family has.</p>
+    </div>
+    <div>
+      <div class="big-num"><b>40%</b>of Kazakhstan’s schoolchildren study in rural schools</div>
+      <div class="big-num"><b>5,247 of ~8,000</b>schools are rural, and half of them are small schools with tiny or mixed classes</div>
+      <div class="big-num"><b>18 points</b>gap in math between urban and rural students in PISA 2022</div>
+      <p class="src">Sources: Ministry of Education of Kazakhstan via <a href="https://rus.azattyq-ruhy.kz/news/77623-polovina-selskikh-shkol-kazakhstana-iavliaiutsia-malokomplektnymi/amp" target="_blank" rel="noopener">Azattyq Rýhy</a>; <a href="https://kazpravda.kz/n/razryv-v-znaniyah-mezhdu-gorodskimi-i-selskimi-shkolnikami-sokrashchaetsya-v-kazahstane/" target="_blank" rel="noopener">Kazakhstanskaya Pravda</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <div class="intro">
+      <h2>One lesson, five steps</h2>
+      <p class="lead">Each lesson is a single web page that opens from a link on a phone, tablet or school computer, with no install and no sign-up. A teacher puts it on the classroom board; a student goes through it again at home.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>HOOK</strong><span>A question that grabs attention in the first minute: “Why is quitting smoking harder than starting?”</span></li>
+      <li><strong>Theory</strong><span>Short blocks around 3D models the student rotates and takes apart: a brain, a heart, a cell, a virus.</span></li>
+      <li><strong>Practice</strong><span>A virtual lab, a game made for that exact topic, and a quiz where mistakes give hints.</span></li>
+      <li><strong>Reflection</strong><span>The student marks what they understood and what to review.</span></li>
+      <li><strong>Repeat</strong><span>A home experiment: predict, test it yourself, then unlock the explanation.</span></li>
+    </ol>
+    <ul class="facts" style="margin-top:46px">
+      <li><strong>AI assistant</strong><span>Explains the topic in simple words and answers questions in class and at home, so students are not stuck when the teacher is busy.</span></li>
+      <li><strong>School No. 110</strong><span>Our first school. AIDE launches there in December 2026.</span></li>
+      <li><strong>Kazakh language</strong><span>Kazakh versions of the lessons, and science videos made in Kazakh from scratch. The first videos go out free on YouTube.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="claude" class="sheet">
+  <div class="wrap">
+    <div class="intro">
+      <h2 style="color:var(--white)">How Claude made this possible</h2>
+      <p class="lead">We are a STEM teacher and a first-year engineering student. Without Claude, a lesson of this level would need a designer, a 3D artist, a developer, a scriptwriter and an editor. With Claude, the two of us do all of it.</p>
+    </div>
+    <ol class="flow">
+      <li>
+        <h3>Design</h3>
+        <p class="who">Ruslan + Claude</p>
+        <p>For every topic Claude proposes five design directions with references. Ruslan picks one, and Claude builds the lesson in that one style: layout, typography, the hook cover.</p>
+      </li>
+      <li>
+        <h3>Build</h3>
+        <p class="who">Ruslan + Claude</p>
+        <p>Claude writes each lesson as code, including 3D models built from textbook schematics and anatomy atlases, games tailored to the topic and 3D home labs.</p>
+      </li>
+      <li>
+        <h3>Scripts and videos</h3>
+        <p class="who">Abdulla + Claude</p>
+        <p>Abdulla, our founder and a STEM teacher, writes the scripts for the video lessons with Claude: science explained with humor, clear enough for a 12-year-old.</p>
+      </li>
+      <li>
+        <h3>Check</h3>
+        <p class="who">Claude, five times</p>
+        <p>Five independent Claude critics review every screen, image, 3D model and fact against sources. Then design and accessibility reviews, then we publish.</p>
+      </li>
+    </ol>
+    <div class="skills" aria-label="Our own Claude skills">
+      <span class="pill">/aide-lesson: the lesson formula</span>
+      <span class="pill">/aide-critic: five independent critics</span>
+      <span class="pill">/aide-quality: quality protocol</span>
+      <span class="pill">/aide-game: a game per topic</span>
+      <span class="pill">/aide-homework: 3D home labs</span>
+    </div>
+    <p style="margin-top:18px;color:var(--on-pine)">These are Claude skills Ruslan wrote himself, so every new lesson follows the same formula and the same quality bar. Our project hub lives in Notion, connected to Claude, and this page was built and published to GitHub with Claude too.</p>
+    <div class="speed">
+      <div class="big-num"><b style="color:var(--sun)">66</b>biology lessons, built in December 2026</div>
+      <div class="big-num"><b>42</b>physics lessons for 7th grade</div>
+      <div class="big-num"><b>5</b>independent critics on every lesson before it goes live</div>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <div class="intro">
+      <h2>See the lessons yourself</h2>
+      <p class="lead">Each link opens a full lesson, no account needed. The lessons are in Russian; the 3D models and games speak for themselves. Best on a computer or tablet.</p>
+    </div>
+    <ul class="links">
+      <li><article class="lesson">
+        <figure><img src="../img/b43.jpg" width="1271" height="647" alt="Cover of the lesson “The brain: brainstem and cerebellum”" loading="lazy"></figure>
+        <div class="in"><span class="tag">Biology</span><h3>The brain: brainstem and cerebellum</h3><p>“Who breathes for you while you sleep?” 3D brain from an anatomy atlas, reflexes, breathing in sleep, balance.</p><a class="btn" href="https://claude.ai/artifact/EzVxMM2S4GiNm6HWWmdhQZ" target="_blank" rel="noopener">Open lesson</a></div>
+      </article></li>
+      <li><article class="lesson">
+        <figure><img src="../img/b38.jpg" width="1271" height="616" alt="Cover of the lesson “Photoperiodism”: a red poinsettia with labels" loading="lazy"></figure>
+        <div class="in"><span class="tag">Biology</span><h3>Photoperiodism</h3><p>“How does a poinsettia know New Year is coming?” How plants measure the length of the night.</p><a class="btn" href="https://claude.ai/artifact/6vcgXbabTR5THEYC8RFfJj" target="_blank" rel="noopener">Open lesson</a></div>
+      </article></li>
+      <li><article class="lesson">
+        <figure><img src="../img/b50.jpg" width="1271" height="554" alt="Cover of the lesson “Harmful habits”: a burnt-out cigarette" loading="lazy"></figure>
+        <div class="in"><span class="tag">Biology</span><h3>Harmful habits</h3><p>“Why is quitting smoking harder than starting?” The path of nicotine to the brain and how addiction forms.</p><a class="btn" href="https://claude.ai/artifact/My8N1vp6MfbxEXoopBx4UD" target="_blank" rel="noopener">Open lesson</a></div>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<section id="max" class="gap-top-0">
+  <div class="wrap">
+    <h2>What Claude Max would change</h2>
+    <p class="lead" style="margin-top:22px">Every lesson goes through many rounds of building, five critics and fixes, so a single lesson takes a lot of Claude usage. Max would let two people keep the pace of a full team.</p>
+    <ul class="max-list">
+      <li><strong>Lessons in Kazakh</strong><span>Kazakh versions of all 66 biology lessons, and science videos made in Kazakh from scratch, free on YouTube.</span></li>
+      <li><strong>A game and a lab for every topic</strong><span>Finish the topic-specific games and 3D home labs for every biology lesson.</span></li>
+      <li><strong>Better physics</strong><span>Rebuild the 42 physics lessons to the new standard, so they answer every question a student has, including where each formula comes from.</span></li>
+      <li><strong>New grades</strong><span>Start physics for 8th and 9th grade, then other school subjects.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="team" class="gap-top-0">
+  <div class="wrap">
+    <h2>Team</h2>
+    <div class="team">
+      <div class="person">
+        <span class="tag">Founder</span>
+        <h3>Abdulla Murzakhmetov</h3>
+        <p>Founder of AIDE, STEM and science teacher. Writes the video lesson scripts with Claude.</p>
+      </div>
+      <div class="person">
+        <span class="tag">Co-founder</span>
+        <h3>Ruslan Ogai</h3>
+        <p>Robotics Engineering student at Nazarbayev University. Designs and builds the lessons with Claude.</p>
+      </div>
+      <div class="mascot">
+        <img src="../img/aktos.webp" width="300" height="294" alt="Aqtos the puppy, AIDE’s lesson mascot">
+        Aqtos, our mascot, walks students through every lesson.
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Thank you for reading</h2>
+    <p class="lead">We would be glad to show the lessons live and answer any questions.</p>
+    <p class="who">Abdulla Murzakhmetov, founder of AIDE</p>
+    <div class="btns">
+      <a class="btn sun" href="https://wa.me/77086926576" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn" href="tel:+77086926576">Call: +7 708 692 65 76</a>
+      <a class="btn" href="../">Sponsor page (Russian)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">AIDE, Kazakhstan, 2026</div>
+</footer>
+
+<script>
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+window.addEventListener('load',function(){window.scrollTo(0,0)});
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var id=a.getAttribute('href').slice(1), el=id?document.getElementById(id):null; if(!el) return;
+  e.preventDefault();
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-66,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+</script>
+</body>
+</html>

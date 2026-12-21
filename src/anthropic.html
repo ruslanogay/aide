@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIDE — application to Anthropic</title>
+<meta name="description" content="AIDE: two people and Claude building interactive science lessons for schools in Kazakhstan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AIDE — two people and Claude, 108 interactive lessons">
+<meta property="og:description" content="Interactive science lessons for schools in Kazakhstan, built with Claude.">
+<meta property="og:image" content="https://ruslanogay.github.io/aide/img/b43.jpg">
+<meta property="og:url" content="https://ruslanogay.github.io/aide/anthropic/">
+<meta name="theme-color" content="#1D4435">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Rubik:wght@500;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<!--CSS-->
+<style>
+/* только для этой страницы */
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:24px;position:relative}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);font:800 19px/1 var(--display);margin-bottom:14px}
+.flow h3{font-size:21px;margin-bottom:6px}
+.flow .who{font:700 14px/1.2 var(--display);color:var(--pine);margin:0 0 10px}
+.flow p{font-size:15px;color:var(--muted);margin:0}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.skills .pill{white-space:normal}
+.speed{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:10px}
+.speed .big-num{padding-right:24px}
+.max-list{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.max-list li{background:var(--white);border:2px solid var(--ink);border-radius:20px;padding:24px}
+.max-list strong{display:block;font:700 21px/1.2 var(--display);margin-bottom:6px}
+.max-list span{color:var(--muted);font-size:16px}
+.links{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.links a{display:block;text-decoration:none}
+.links .lesson .in{padding:18px 20px 20px}
+.quote{font:700 clamp(22px,2.4vw,30px)/1.3 var(--display);max-width:30ch;margin:0}
+@media (max-width:1020px){.flow{grid-template-columns:1fr 1fr}.links{grid-template-columns:1fr 1fr}.speed{grid-template-columns:1fr}}
+@media (max-width:640px){.flow,.links,.max-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AIDE, back to top">AIDE</a>
+    <nav aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#built">What we built</a>
+      <a href="#claude">How we use Claude</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="btn sun" href="#lessons">See the lessons</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kz">Application to Anthropic, December 2026</p>
+      <h1>Two people and Claude built 108 interactive lessons</h1>
+      <p class="lead">AIDE makes science lessons for schools in Kazakhstan that students go through themselves instead of memorizing. Every lesson has a hook question, interactive 3D models, a game and an AI assistant. Claude is our whole studio: design, code, 3D, video scripts and quality control.</p>
+      <div class="btns">
+        <a class="btn sun" href="https://claude.ai/artifact/EzVxMM2S4GiNm6HWWmdhQZ" target="_blank" rel="noopener">Open a lesson</a>
+        <a class="btn" href="#claude">How we use Claude</a>
+      </div>
+      <div class="count">
+        <div><b>66</b>biology lessons, 7th grade</div>
+        <div><b>42</b>physics lessons, 7th grade</div>
+        <div><b>2</b>people on the team</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="cover c1"><img src="../img/b43.jpg" width="1271" height="647" alt="Cover of the lesson “The brain”: a sleeping person with lungs, brain and cerebellum shown in 3D, and the question “Who breathes for you while you sleep?”"></div>
+      <span class="pill p-hook">A hook question</span>
+      <span class="pill p-3d">3D model built from an anatomy atlas</span>
+    </div>
+  </div>
+</section>
+
+<section id="problem" class="sheet">
+  <div class="wrap why-grid">
+    <div>
+      <h2>A good lesson should not depend on where a child lives</h2>
+      <p class="lead" style="margin-top:22px">In Kazakhstan, interactive labs and strong visual material rarely reach village schools, and good science content in Kazakh is scarce. One teacher cannot answer every student’s question in a 45-minute lesson, and at home a stuck student usually has no one to ask.</p>
+      <p>An AIDE lesson needs only a screen and the internet. Experiments run as simulations, and home experiments use things every family has.</p>
+    </div>
+    <div>
+      <div class="big-num"><b>40%</b>of Kazakhstan’s schoolchildren study in rural schools</div>
+      <div class="big-num"><b>5,247 of ~8,000</b>schools are rural, and half of them are small schools with tiny or mixed classes</div>
+      <div class="big-num"><b>18 points</b>gap in math between urban and rural students in PISA 2022</div>
+      <p class="src">Sources: Ministry of Education of Kazakhstan via <a href="https://rus.azattyq-ruhy.kz/news/77623-polovina-selskikh-shkol-kazakhstana-iavliaiutsia-malokomplektnymi/amp" target="_blank" rel="noopener">Azattyq Rýhy</a>; <a href="https://kazpravda.kz/n/razryv-v-znaniyah-mezhdu-gorodskimi-i-selskimi-shkolnikami-sokrashchaetsya-v-kazahstane/" target="_blank" rel="noopener">Kazakhstanskaya Pravda</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <div class="intro">
+      <h2>One lesson, five steps</h2>
+      <p class="lead">Each lesson is a single web page that opens from a link on a phone, tablet or school computer, with no install and no sign-up. A teacher puts it on the classroom board; a student goes through it again at home.</p>
+    </div>
+    <ol class="steps">
+      <li><strong>HOOK</strong><span>A question that grabs attention in the first minute: “Why is quitting smoking harder than starting?”</span></li>
+      <li><strong>Theory</strong><span>Short blocks around 3D models the student rotates and takes apart: a brain, a heart, a cell, a virus.</span></li>
+      <li><strong>Practice</strong><span>A virtual lab, a game made for that exact topic, and a quiz where mistakes give hints.</span></li>
+      <li><strong>Reflection</strong><span>The student marks what they understood and what to review.</span></li>
+      <li><strong>Repeat</strong><span>A home experiment: predict, test it yourself, then unlock the explanation.</span></li>
+    </ol>
+    <ul class="facts" style="margin-top:46px">
+      <li><strong>AI assistant</strong><span>Explains the topic in simple words and answers questions in class and at home, so students are not stuck when the teacher is busy.</span></li>
+      <li><strong>School No. 110</strong><span>Our first school. AIDE launches there in December 2026.</span></li>
+      <li><strong>Kazakh language</strong><span>Kazakh versions of the lessons, and science videos made in Kazakh from scratch. The first videos go out free on YouTube.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="claude" class="sheet">
+  <div class="wrap">
+    <div class="intro">
+      <h2 style="color:var(--white)">How Claude made this possible</h2>
+      <p class="lead">We are a STEM teacher and a first-year engineering student. Without Claude, a lesson of this level would need a designer, a 3D artist, a developer, a scriptwriter and an editor. With Claude, the two of us do all of it.</p>
+    </div>
+    <ol class="flow">
+      <li>
+        <h3>Design</h3>
+        <p class="who">Ruslan + Claude</p>
+        <p>For every topic Claude proposes five design directions with references. Ruslan picks one, and Claude builds the lesson in that one style: layout, typography, the hook cover.</p>
+      </li>
+      <li>
+        <h3>Build</h3>
+        <p class="who">Ruslan + Claude</p>
+        <p>Claude writes each lesson as code, including 3D models built from textbook schematics and anatomy atlases, games tailored to the topic and 3D home labs.</p>
+      </li>
+      <li>
+        <h3>Scripts and videos</h3>
+        <p class="who">Abdulla + Claude</p>
+        <p>Abdulla, our founder and a STEM teacher, writes the scripts for the video lessons with Claude: science explained with humor, clear enough for a 12-year-old.</p>
+      </li>
+      <li>
+        <h3>Check</h3>
+        <p class="who">Claude, five times</p>
+        <p>Five independent Claude critics review every screen, image, 3D model and fact against sources. Then design and accessibility reviews, then we publish.</p>
+      </li>
+    </ol>
+    <div class="skills" aria-label="Our own Claude skills">
+      <span class="pill">/aide-lesson: the lesson formula</span>
+      <span class="pill">/aide-critic: five independent critics</span>
+      <span class="pill">/aide-quality: quality protocol</span>
+      <span class="pill">/aide-game: a game per topic</span>
+      <span class="pill">/aide-homework: 3D home labs</span>
+    </div>
+    <p style="margin-top:18px;color:var(--on-pine)">These are Claude skills Ruslan wrote himself, so every new lesson follows the same formula and the same quality bar. Our project hub lives in Notion, connected to Claude, and this page was built and published to GitHub with Claude too.</p>
+    <div class="speed">
+      <div class="big-num"><b style="color:var(--sun)">66</b>biology lessons, built in December 2026</div>
+      <div class="big-num"><b>42</b>physics lessons for 7th grade</div>
+      <div class="big-num"><b>5</b>independent critics on every lesson before it goes live</div>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <div class="intro">
+      <h2>See the lessons yourself</h2>
+      <p class="lead">Each link opens a full lesson, no account needed. The lessons are in Russian; the 3D models and games speak for themselves. Best on a computer or tablet.</p>
+    </div>
+    <ul class="links">
+      <li><article class="lesson">
+        <figure><img src="../img/b43.jpg" width="1271" height="647" alt="Cover of the lesson “The brain: brainstem and cerebellum”" loading="lazy"></figure>
+        <div class="in"><span class="tag">Biology</span><h3>The brain: brainstem and cerebellum</h3><p>“Who breathes for you while you sleep?” 3D brain from an anatomy atlas, reflexes, breathing in sleep, balance.</p><a class="btn" href="https://claude.ai/artifact/EzVxMM2S4GiNm6HWWmdhQZ" target="_blank" rel="noopener">Open lesson</a></div>
+      </article></li>
+      <li><article class="lesson">
+        <figure><img src="../img/b38.jpg" width="1271" height="616" alt="Cover of the lesson “Photoperiodism”: a red poinsettia with labels" loading="lazy"></figure>
+        <div class="in"><span class="tag">Biology</span><h3>Photoperiodism</h3><p>“How does a poinsettia know New Year is coming?” How plants measure the length of the night.</p><a class="btn" href="https://claude.ai/artifact/6vcgXbabTR5THEYC8RFfJj" target="_blank" rel="noopener">Open lesson</a></div>
+      </article></li>
+      <li><article class="lesson">
+        <figure><img src="../img/b50.jpg" width="1271" height="554" alt="Cover of the lesson “Harmful habits”: a burnt-out cigarette" loading="lazy"></figure>
+        <div class="in"><span class="tag">Biology</span><h3>Harmful habits</h3><p>“Why is quitting smoking harder than starting?” The path of nicotine to the brain and how addiction forms.</p><a class="btn" href="https://claude.ai/artifact/My8N1vp6MfbxEXoopBx4UD" target="_blank" rel="noopener">Open lesson</a></div>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<section id="max" class="gap-top-0">
+  <div class="wrap">
+    <h2>What Claude Max would change</h2>
+    <p class="lead" style="margin-top:22px">Every lesson goes through many rounds of building, five critics and fixes, so a single lesson takes a lot of Claude usage. Max would let two people keep the pace of a full team.</p>
+    <ul class="max-list">
+      <li><strong>Lessons in Kazakh</strong><span>Kazakh versions of all 66 biology lessons, and science videos made in Kazakh from scratch, free on YouTube.</span></li>
+      <li><strong>A game and a lab for every topic</strong><span>Finish the topic-specific games and 3D home labs for every biology lesson.</span></li>
+      <li><strong>Better physics</strong><span>Rebuild the 42 physics lessons to the new standard, so they answer every question a student has, including where each formula comes from.</span></li>
+      <li><strong>New grades</strong><span>Start physics for 8th and 9th grade, then other school subjects.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="team" class="gap-top-0">
+  <div class="wrap">
+    <h2>Team</h2>
+    <div class="team">
+      <div class="person">
+        <span class="tag">Founder</span>
+        <h3>Abdulla Murzakhmetov</h3>
+        <p>Founder of AIDE, STEM and science teacher. Writes the video lesson scripts with Claude.</p>
+      </div>
+      <div class="person">
+        <span class="tag">Co-founder</span>
+        <h3>Ruslan Ogai</h3>
+        <p>Robotics Engineering student at Nazarbayev University. Designs and builds the lessons with Claude.</p>
+      </div>
+      <div class="mascot">
+        <img src="../img/aktos.webp" width="300" height="294" alt="Aqtos the puppy, AIDE’s lesson mascot">
+        Aqtos, our mascot, walks students through every lesson.
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Thank you for reading</h2>
+    <p class="lead">We would be glad to show the lessons live and answer any questions.</p>
+    <p class="who">Abdulla Murzakhmetov, founder of AIDE</p>
+    <div class="btns">
+      <a class="btn sun" href="https://wa.me/77086926576" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn" href="tel:+77086926576">Call: +7 708 692 65 76</a>
+      <a class="btn" href="../">Sponsor page (Russian)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">AIDE, Kazakhstan, 2026</div>
+</footer>
+
+<script>
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+window.addEventListener('load',function(){window.scrollTo(0,0)});
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a) return;
+  var id=a.getAttribute('href').slice(1), el=id?document.getElementById(id):null; if(!el) return;
+  e.preventDefault();
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-66,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+</script>
+</body>
+</html>
